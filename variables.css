@@ -1,0 +1,72 @@
+/* ═══════════════════════════════════════════
+   variables.css — Design Tokens & Theme
+═══════════════════════════════════════════ */
+
+:root {
+  /* Purple Palette */
+  --p50:  #f5f0ff;
+  --p100: #ede0ff;
+  --p200: #d8b4ff;
+  --p300: #c084fc;
+  --p400: #a855f7;
+  --p500: #9333ea;
+  --p600: #7c3aed;
+  --p700: #6d28d9;
+  --p800: #5b21b6;
+  --p900: #4c1d95;
+  --p950: #2e1065;
+
+  /* Light Theme (default) */
+  --bg:       #faf7ff;
+  --surface:  #ffffff;
+  --card:     #f5f0ff;
+  --border:   rgba(109, 40, 217, 0.12);
+
+  --text:  #1a0a2e;
+  --text2: #4a3a6e;
+  --text3: #8b7aaa;
+
+  --radius:    16px;
+  --radius-sm: 10px;
+
+  --shadow:    0 2px 20px rgba(109, 40, 217, 0.08);
+  --shadow-lg: 0 8px 40px rgba(109, 40, 217, 0.15);
+}
+
+/* ── Dark Theme ── */
+[data-theme="dark"] {
+  --bg:      #0f0a1a;
+  --surface: #1a0f2e;
+  --card:    #231540;
+  --border:  rgba(167, 139, 250, 0.15);
+
+  --text:  #f0e8ff;
+  --text2: #c4b0e8;
+  --text3: #8b7aaa;
+
+  --shadow:    0 2px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Semantic Colours ── */
+:root {
+  --green-bg:  #d1fae5;
+  --green-text:#065f46;
+  --amber-bg:  #fef3c7;
+  --amber-text:#92400e;
+  --red-bg:    #fee2e2;
+  --red-text:  #991b1b;
+  --blue-bg:   #dbeafe;
+  --blue-text: #1e40af;
+}
+
+[data-theme="dark"] {
+  --green-bg:  rgba(5, 150, 105, 0.2);
+  --green-text:#34d399;
+  --amber-bg:  rgba(245, 158, 11, 0.2);
+  --amber-text:#fbbf24;
+  --red-bg:    rgba(239, 68, 68, 0.2);
+  --red-text:  #f87171;
+  --blue-bg:   rgba(59, 130, 246, 0.2);
+  --blue-text: #93c5fd;
+}

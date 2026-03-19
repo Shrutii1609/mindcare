@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindfulCampus — Mental Health Support</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Playfair+Display:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       LANDING PAGE
+  ═══════════════════════════════════════ -->
+  <div id="page-landing" class="fullpage active">
+    <div class="landing">
+      <div class="landing-icon">🧠</div>
+      <h1>MindfulCampus</h1>
+      <p>A safe, confidential space for your mental wellbeing — available anytime, designed for college students like you.</p>
+      <div class="feature-pills">
+        <span class="feature-pill">🤖 AI Support Chat</span>
+        <span class="feature-pill">📋 Mental Health Screening</span>
+        <span class="feature-pill">📅 Counselling Appointments</span>
+        <span class="feature-pill">📔 Private Journal</span>
+        <span class="feature-pill">💬 Peer Forum</span>
+        <span class="feature-pill">😌 Breathing Exercises</span>
+      </div>
+      <div class="landing-btns">
+        <button class="btn btn-landing-primary" onclick="navigate('login')">Sign In</button>
+        <button class="btn btn-landing-ghost" onclick="startAnonymous()">Continue Anonymously</button>
+      </div>
+      <p class="landing-note">Your data is encrypted. No academic penalties. Completely confidential.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       LOGIN / REGISTER PAGE
+  ═══════════════════════════════════════ -->
+  <div id="page-login" class="fullpage" style="display:none;">
+    <div class="auth-container">
+      <div class="auth-card fade-in">
+        <div class="auth-header">
+          <div class="logo-icon auth-logo">🧠</div>
+          <h2>Welcome back</h2>
+          <p>Sign in to your safe space</p>
+        </div>
+        <div id="login-tabs" class="tabs">
+          <button class="tab active" onclick="switchAuthTab('signin')">Sign In</button>
+          <button class="tab" onclick="switchAuthTab('signup')">Create Account</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <div id="signin-form">
+          <div class="input-group">
+            <label class="input-label">Email</label>
+            <input class="input" type="email" placeholder="student@college.edu" id="login-email" />
+          </div>
+          <div class="input-group">
+            <label class="input-label">Password</label>
+            <input class="input" type="password" placeholder="••••••••" id="login-password" />
+          </div>
+          <div class="auth-row">
+            <label class="checkbox-label"><input type="checkbox" /> Remember me</label>
+            <span class="link-text">Forgot password?</span>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="doLogin()">Sign In</button>
+          <div class="auth-divider">
+            <button class="btn btn-ghost" onclick="startAnonymous()">🎭 Continue Anonymously</button>
+          </div>
+        </div>
+
+        <!-- Register Form -->
+        <div id="signup-form" style="display:none;">
+          <div class="input-group">
+            <label class="input-label">Full Name</label>
+            <input class="input" type="text" placeholder="Your name" id="reg-name" />
+          </div>
+          <div class="input-group">
+            <label class="input-label">Email</label>
+            <input class="input" type="email" placeholder="student@college.edu" id="reg-email" />
+          </div>
+          <div class="input-group">
+            <label class="input-label">Role</label>
+            <select class="input" id="reg-role">
+              <option value="student">Student</option>
+              <option value="counsellor">Counsellor</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Password</label>
+            <input class="input" type="password" placeholder="••••••••" id="reg-password" />
+          </div>
+          <button class="btn btn-primary btn-full" onclick="doRegister()">Create Account</button>
+        </div>
+
+        <div class="auth-footer">
+          <p>🔒 End-to-end encrypted · No academic records · Fully anonymous option available</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       APP SHELL
+  ═══════════════════════════════════════ -->
+  <div id="app-shell" style="display:none;">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">
+          <div class="logo-icon">🧠</div>
+          <span class="logo-text">MindfulCampus</span>
+        </div>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-avatar">SA</div>
+        <div class="user-info">
+          <div class="name" id="sidebar-name">Student</div>
+          <div class="role" id="sidebar-role-badge">
+            <span class="anon-chip" id="anon-chip" style="display:none;">🎭 Anon</span>
+            <span id="role-text">Verified</span>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Main</div>
+        <div class="nav-item active" onclick="navigate('dashboard')"><span class="nav-icon">🏠</span> Dashboard</div>
+        <div class="nav-item" onclick="navigate('chat')"><span class="nav-icon">💬</span> AI Support Chat <span class="nav-badge" id="chat-badge" style="display:none;">!</span></div>
+
+        <div class="nav-section">Wellbeing</div>
+        <div class="nav-item" onclick="navigate('mood')"><span class="nav-icon">😊</span> Mood Tracker</div>
+        <div class="nav-item" onclick="navigate('journal')"><span class="nav-icon">📔</span> Journal</div>
+        <div class="nav-item" onclick="navigate('breathing')"><span class="nav-icon">🌬️</span> Breathing Exercises</div>
+        <div class="nav-item" onclick="navigate('habits')"><span class="nav-icon">⭐</span> Wellness Habits</div>
+
+        <div class="nav-section">Support</div>
+        <div class="nav-item" onclick="navigate('screening')"><span class="nav-icon">📋</span> Mental Health Screening</div>
+        <div class="nav-item" onclick="navigate('appointments')"><span class="nav-icon">📅</span> Appointments</div>
+        <div class="nav-item" onclick="navigate('resources')"><span class="nav-icon">📚</span> Resource Hub</div>
+        <div class="nav-item" onclick="navigate('forum')"><span class="nav-icon">👥</span> Peer Forum</div>
+        <div class="nav-item" onclick="navigate('map')"><span class="nav-icon">📍</span> Campus Resources</div>
+
+        <div class="nav-section" id="admin-section" style="display:none;">Admin</div>
+        <div class="nav-item" id="admin-nav" onclick="navigate('admin')" style="display:none;"><span class="nav-icon">📊</span> Admin Dashboard</div>
+        <div class="nav-item" id="counsellor-nav" onclick="navigate('counsellor')" style="display:none;"><span class="nav-icon">🩺</span> Counsellor Panel</div>
+
+        <div class="nav-section">Account</div>
+        <div class="nav-item" onclick="navigate('settings')"><span class="nav-icon">⚙️</span> Settings</div>
+        <div class="nav-item" onclick="navigate('privacy')"><span class="nav-icon">🔒</span> Privacy &amp; Consent</div>
+        <div class="nav-item" onclick="navigate('profile')"><span class="nav-icon">👤</span> Profile</div>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="btn btn-outline btn-full" onclick="doLogout()">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+      <!-- TOP BAR -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="menu-btn" onclick="toggleSidebar()" style="display:none;">☰</button>
+          <h2 class="topbar-title" id="topbar-title">Dashboard</h2>
+        </div>
+        <div class="topbar-right">
+          <div class="mood-chip" onclick="navigate('mood')">How are you? <span id="current-mood-emoji">😊</span></div>
+          <div class="icon-btn" onclick="toggleTheme()" id="theme-btn" title="Toggle dark mode">🌙</div>
+          <div class="icon-btn" onclick="showNotifications()" title="Notifications">🔔</div>
+        </div>
+      </div>
+
+      <!-- PAGES (injected via JS / separate HTML includes via JS) -->
+      <div id="pages-container">
+        <!-- All page content is in js/pages.js and rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       MODALS
+  ═══════════════════════════════════════ -->
+  <div class="modal-overlay" id="create-post-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Create a Post</h3>
+        <button class="btn btn-ghost" onclick="closeModal('create-post-modal')">✕</button>
+      </div>
+      <div class="input-group"><label class="input-label">Title</label><input class="input" id="post-title-input" placeholder="What would you like to share?" /></div>
+      <div class="input-group">
+        <label class="input-label">Category</label>
+        <select class="input" id="post-category">
+          <option>Anxiety</option><option>Depression</option><option>Relationships</option>
+          <option>Academic Stress</option><option>Sleep</option><option>Mindfulness</option><option>General</option>
+        </select>
+      </div>
+      <div class="input-group"><label class="input-label">Your post</label><textarea class="input textarea" id="post-content-input" placeholder="Share your thoughts..."></textarea></div>
+      <label class="checkbox-label" style="margin-bottom:1rem;"><input type="checkbox" id="post-anon" checked /> Post anonymously</label>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('create-post-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="submitPost()">Post</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="mood-log-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Mood Logged!</h3>
+        <button class="btn btn-ghost" onclick="closeModal('mood-log-modal')">✕</button>
+      </div>
+      <div class="mood-modal-body">
+        <div class="modal-emoji" id="modal-mood-emoji">😊</div>
+        <div class="modal-score" id="modal-mood-score">7/10</div>
+        <div style="font-size:14px;color:var(--text3);">Mood saved successfully!</div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="closeModal('mood-log-modal')">Done</button>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container"></div>
+
+  <!-- ═══════════════════════════════════════
+       JAVASCRIPT FILES
+  ═══════════════════════════════════════ -->
+  <script src="js/state.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/mood.js"></script>
+  <script src="js/screening.js"></script>
+  <script src="js/breathing.js"></script>
+  <script src="js/journal.js"></script>
+  <script src="js/habits.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/forum.js"></script>
+  <script src="js/resources.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
